@@ -9,6 +9,7 @@ $bot_username = "agast_pms_bot";
 
 $login_param = str_replace('.', '_', $user_login);
 $tg_url = "https://t.me/$bot_username?start={$user_id}_{$login_param}";
+$qr_code_url = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" . urlencode($tg_url);
 
 // Переменные для подстановки в твой код
 $status_class = $is_tg_connected ? 'status-on' : 'status-off';
@@ -359,8 +360,10 @@ $modal_btn_text = $is_tg_connected ? 'Отключить' : 'Открыть Tele
         <div class="sheet">
             <h2 id="sheetTitle" style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">Telegram</h2>
             <p style="color: var(--secondary); font-size: 16px;">Отсканируйте код для авторизации</p>
-            <div class="qr-placeholder"></div>
-            <a href="#" id="sheetLink" class="direct-link" target="_blank">Открыть Telegram</a>
+            <div class="qr-placeholder" style="display: flex; align-items: center; justify-content: center; overflow: hidden;">
+    <img src="<?php echo $qr_code_url; ?>" alt="QR Code" style="width: 100%; height: 100%; object-fit: contain;">
+</div>
+            <a href="<?php echo $tg_url; ?>" id="sheetLink" class="direct-link" target="_blank">Открыть Telegram</a>
             <button class="cancel-btn" onclick="closeSheet()">Отмена</button>
         </div>
     </div>
@@ -370,7 +373,11 @@ $modal_btn_text = $is_tg_connected ? 'Отключить' : 'Открыть Tele
             document.getElementById('sheetTitle').innerText = title;
             const linkBtn = document.getElementById('sheetLink');
             linkBtn.innerText = 'Открыть ' + title;
-            linkBtn.href = url;
+            if (title === 'Telegram') {
+    linkBtn.href = '<?php echo $tg_url; ?>';
+} else {
+    linkBtn.href = url;
+}
             document.getElementById('sheetOverlay').classList.add('active');
         }
 
