@@ -45,7 +45,7 @@ while (true) {
 
                 echo "Получено сообщение от $firstName: $text\n";
 
-                if (strpos($text, '/start') === 0) {
+                if (strpos($text, '/start') === 0 || empty($text)) {
                     // 1. Записываем только "Подключен"
                     file_put_contents('tg_status.txt', 'Подключен');
 

@@ -4,7 +4,7 @@ $status_file = 'tg_status.txt';
 $is_tg_connected = file_exists($status_file);
 
 $user_id = "15760";
-$user_login = "info@otelms.com"; 
+$user_login = "info_otelms.com"; 
 $bot_username = "agast_pms_bot"; 
 
 $login_param = str_replace('.', '_', $user_login);
