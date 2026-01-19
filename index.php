@@ -1,7 +1,7 @@
 <?php
 // --- ЛОГИКА (НЕ МЕНЯЕТ ВИЗУАЛ) ---
 $status_file = 'tg_status.txt';
-$is_tg_connected = (file_exists($status_file) && trim(file_get_contents($status_file)) === 'connected');
+$is_tg_connected = file_exists($status_file);
 
 $user_id = "15760";
 $user_login = "info@otelms.com"; 
@@ -13,7 +13,12 @@ $qr_code_url = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" 
 
 // Переменные для подстановки в твой код
 $status_class = $is_tg_connected ? 'status-on' : 'status-off';
-$status_text = $is_tg_connected ? 'Подключен' : 'Не подключен';
+if ($is_tg_connected) {
+    $status_content = file_get_contents($status_file); // Получаем "Подключен: Имя"
+    $status_text = htmlspecialchars($status_content);
+} else {
+    $status_text = 'Не подключен';
+}
 $action_text = $is_tg_connected ? 'Отключить' : 'Подключить';
 $modal_desc = $is_tg_connected ? 'Вы действительно хотите отключить уведомления?' : 'Отсканируйте QR-код камерой телефона или перейдите по прямой ссылке для авторизации бота.';
 $modal_link = $is_tg_connected ? 'server.php?action=disconnect' : $tg_url;
@@ -313,8 +318,10 @@ $modal_btn_text = $is_tg_connected ? 'Отключить' : 'Открыть Tele
                 </svg>
                 <div class="row-info">
                     <div class="row-title">Telegram</div>
-                    <div class="row-status">Не подключен</div>
-                    <div class="row-action">Подключить</div>
+<div class="row-status" style="color: <?php echo $is_tg_connected ? '#34c759' : '#ff3b30'; ?>">
+    <?php echo $status_text; ?>
+</div>
+<div class="row-action"><?php echo $action_text; ?></div>
                 </div>
             </div>
 
