@@ -51,8 +51,7 @@
               "RelativeToolTip": "server.php",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-01-18T22:03:02.307Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-18T22:03:02.307Z"
             },
             {
               "$type": "Document",
@@ -64,8 +63,7 @@
               "RelativeToolTip": "index.php",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-01-18T22:03:02.235Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-18T22:03:02.235Z"
             },
             {
               "$type": "Document",
@@ -77,8 +75,11 @@
               "RelativeToolTip": "index.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-01-18T22:03:00.635Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-18T22:03:00.635Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
             }
           ]
         }

@@ -20,9 +20,9 @@ if ($is_tg_connected) {
     $status_text = 'Не подключен';
 }
 $action_text = $is_tg_connected ? 'Отключить' : 'Подключить';
-$modal_desc = $is_tg_connected ? 'Вы действительно хотите отключить уведомления?' : 'Отсканируйте QR-код камерой телефона или перейдите по прямой ссылке для авторизации бота.';
+$modal_desc = $is_tg_connected ? '' : 'Отсканируйте QR-код камерой телефона или подключите Telegram на декстопе, нажав на кнопку.';
 $modal_link = $is_tg_connected ? 'server.php?action=disconnect' : $tg_url;
-$modal_btn_text = $is_tg_connected ? 'Отключить' : 'Открыть Telegram';
+$modal_btn_text = $is_tg_connected ? 'Отключить' : 'Открыть';
 // --- КОНЕЦ ЛОГИКИ ---
 ?>
 <!DOCTYPE html>
@@ -280,27 +280,33 @@ $modal_btn_text = $is_tg_connected ? 'Отключить' : 'Открыть Tele
         }
 
         .direct-link {
-            display: block;
-            color: #ffffff;
-            background: #000000;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 18px;
-            padding: 20px;
-            border-radius: 24px;
-            margin-bottom: 12px;
-        }
+    display: block;
+    color: #ffffff;
+    background: #000000;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 20px;
+    border-radius: 24px;
+    margin-bottom: 12px;
+    transition: background-color 0.2s; /* Добавляем плавность для hover */
+}
 
         .cancel-btn {
-            width: 100%;
-            background: transparent;
-            color: var(--secondary);
-            border: none;
-            padding: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-        }
+    width: 100%;
+    background: transparent;
+    color: var(--secondary);
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.cancel-btn:hover {
+    background: rgba(0,0,0,0.05); /* Легкое затемнение фона */
+    border-radius: 12px;
+}
     </style>
 </head>
 <body>
@@ -366,27 +372,33 @@ $modal_btn_text = $is_tg_connected ? 'Отключить' : 'Открыть Tele
     <div class="modal-overlay" id="sheetOverlay">
         <div class="sheet">
             <h2 id="sheetTitle" style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">Telegram</h2>
-            <p style="color: var(--secondary); font-size: 16px;">Отсканируйте код для авторизации</p>
-            <div class="qr-placeholder" style="display: flex; align-items: center; justify-content: center; overflow: hidden;">
-    <img src="<?php echo $qr_code_url; ?>" alt="QR Code" style="width: 100%; height: 100%; object-fit: contain;">
-</div>
-            <a href="<?php echo $tg_url; ?>" id="sheetLink" class="direct-link" target="_blank">Открыть Telegram</a>
+<p id="sheetDesc" style="color: var(--secondary); font-size: 16px;"><?php echo $modal_desc; ?></p>
+
+<?php if (!$is_tg_connected): ?>
+    <div class="qr-placeholder" style="display: flex; align-items: center; justify-content: center; overflow: hidden;">
+        <img src="<?php echo $qr_code_url; ?>" alt="QR Code" style="width: 100%; height: 100%; object-fit: contain;">
+    </div>
+<?php endif; ?>
+
+<a href="<?php echo $is_tg_connected ? '#' : $modal_link; ?>" 
+   id="sheetLink" 
+   class="direct-link" 
+   <?php echo $is_tg_connected ? '' : 'target="_blank"'; ?> 
+   style="<?php echo $is_tg_connected ? 'background: #ff3b30;' : ''; ?>"
+   <?php echo $is_tg_connected ? 'onclick="handleDisconnect(event)"' : ''; ?>>
+    <?php echo $modal_btn_text; ?>
+</a>
             <button class="cancel-btn" onclick="closeSheet()">Отмена</button>
         </div>
     </div>
 
     <script>
         function openSheet(title, url) {
-            document.getElementById('sheetTitle').innerText = title;
-            const linkBtn = document.getElementById('sheetLink');
-            linkBtn.innerText = 'Открыть ' + title;
-            if (title === 'Telegram') {
-    linkBtn.href = '<?php echo $tg_url; ?>';
-} else {
-    linkBtn.href = url;
+    // Мы меняем ТОЛЬКО заголовок. 
+    // Текст кнопки и её действие уже настроены PHP на сервере.
+    document.getElementById('sheetTitle').innerText = title;
+    document.getElementById('sheetOverlay').classList.add('active');
 }
-            document.getElementById('sheetOverlay').classList.add('active');
-        }
 
         function closeSheet() {
             document.getElementById('sheetOverlay').classList.remove('active');
@@ -438,6 +450,15 @@ $modal_btn_text = $is_tg_connected ? 'Отключить' : 'Открыть Tele
                 }, 300);
             }
         });
+
+        function handleDisconnect(event) {
+    event.preventDefault();
+    fetch('server.php?action=disconnect')
+        .then(() => {
+            closeSheet();
+            location.reload();
+        });
+}
     </script>
 </body>
 </html>
